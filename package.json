@@ -4,26 +4,14 @@
   "description": "Cypress Automation project with cucumber and API testing support.",
   "main": "index.js",
   "scripts": {
-    "cypress:open:dev:chrome": "cypress open --e2e --browser chrome -e ENV=DEV",
-    "cypress:open:dev:edge": "cypress open --e2e --browser edge -e ENV=DEV", 
-    "cypress:open:dev:firefox": "cypress open --e2e --browser firefox -e ENV=DEV",
-
-    "cypress:runner:e2e:dev:chrome": "cypress run --spec cypress/journeys/features/e2e/**/Login.feature --browser chrome -e ENV=DEV,TAGS=@clase-8",  
-    "cypress:runner:api:dev:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=DEV",  
-
-
-    "cypress:runner:e2e:dev:smoke": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=DEV,TAGS=@smoke",  
-
-
-    "cypress:open:tst:chrome": "cypress open --e2e --browser chrome -e ENV=TST",
-    "cypress:open:tst:edge": "cypress open --e2e --browser edge -e ENV=TST", 
-    "cypress:open:tst:firefox": "cypress open --e2e --browser firefox -e ENV=TST",
-
-    "cypress:runner:e2e:tst:chrome": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=TST",
-    "cypress:runner:api:tst:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST"
-
-  
-
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --e2e",
+    "test:dev": "cypress run --e2e --env name=dev",
+    "test:tst": "cypress run --e2e --env name=tst",
+    "test:report:dev": "cypress run --e2e --env name=dev && npm run report:generate",
+    "test:report:tst": "cypress run --e2e --env name=tst && npm run report:generate",
+    "report:generate": "node generate-report.js",
+    "report:open": "start cypress/reports/cucumber-html/index.html"
   },
   "keywords": [
     "Cypress",
@@ -48,7 +36,7 @@
     "esbuild": "latest",
     "eslint": "^9.22.0",
     "eslint-plugin-cypress": "^4.2.0",
-    "npm-run-all": "^4.1.5"
+    "multiple-cucumber-html-reporter": "^3.6.0"
   },
   "optionalDependencies": {
     "@esbuild/linux-x64": "0.24.0"

@@ -1,29 +1,65 @@
 # Cypress Automation Framework
 
-This repository contains automations for a software project
+Framework de automatización con Cypress, Cucumber y soporte para pruebas API y E2E.
 
+## Requisitos Previos
 
-## 💻 Pre-requisites
+- **Node.js** version 16 o superior
+- **npm** version 8 o superior  
+- **Git** para control de versiones
+- **Navegador** Chrome, Firefox o Edge
 
-1. Install Visual Studio
-2. Install Node JS
+### Verificar instalaciones:
+```bash
+node --version
+npm --version
+git --version
+```
 
+## Instalacion
+### 1. Clonar el repositorio
 
-## 💻 Extensions
+```bash
+git clone https://github.com/martinleonelsantiago-del/cypress-tests
+```
+### 2. Instalar dependencias
 
-1. Cucumber https://marketplace.visualstudio.com/items?itemName=alexkrechik.cucumberautocomplete
+```bash
+npm install
+```
+### 3. Verificar instalacion de Cypress
+```bash
+npx cypress verify
+```
+## Estructura del proyecto
+```
+cypress/
+├── journeys/
+│   ├── features/
+│   │   ├── e2e/           # Features de pruebas end-to-end
+│   │   └── api/           # Features de pruebas API
+│   └── step_definitions/  # Implementacion de steps
+├── screenshots/          # Capturas de error
+└── reports/              # Reportes HTML
+```
 
-
-## 🚀 Install the project
-
-Install project dependencies: npm i
-
-
-## 🧪 Running tests
-
-1. All API tests execution: npm run cypress:runner:api:tst
-2. All E2E tests execution: npm run cypress:runner:e2e:tst
-3. Open Cypress Testing interface: npm run cypress:open:tst
-
-
+## Scrips para ejecutar
+```
+cy:open (abre cypress)
+```
+```
+test:dev (corre todos los test con ambiente dev)
+```
+```
+test:tst (corre todos los test con ambiente test)
+```
+```
+test:report:dev (corre todos los test con ambiente dev y genera reporte)
+```
+```
+test:report:tst (corre todos los test con ambiente tst y genera reporte)
+```
+```
+report:open (abre el reporte)
+```
 
